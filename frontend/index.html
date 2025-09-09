@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Report Issue — Road / Light</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Report an Issue</h1>
+    <p class="sub">Upload a photo. The system will classify it as <b>road</b> or <b>light</b> (filename-based in this demo) and email the right team.</p>
+
+    <form id="reportForm">
+      <div id="dropzone" class="dropzone" tabindex="0" aria-label="Image dropzone">
+        <input id="fileInput" type="file" name="image" accept="image/*" hidden />
+        <div class="dz-inner">
+          <div class="preview" id="preview" aria-hidden="true"></div>
+          <div class="dz-text">
+            <strong>Drag & drop</strong> an image here<br />
+            or <button type="button" id="chooseBtn" class="btn-secondary">Choose file</button>
+            <div id="fileName" class="file-name"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="submitBtn" class="btn-primary">Send Report</button>
+        <span id="status" class="status" role="status"></span>
+      </div>
+    </form>
+
+    <div id="result" class="result" hidden>
+      <h2>Result</h2>
+      <div class="result-row"><span>Classification:</span><strong id="classificationVal">—</strong></div>
+      <div class="result-row"><span>Sent to:</span><strong id="sentToVal">—</strong></div>
+    </div>
+
+    <footer>
+      <small>Demo classification is based on filename: include “road” or “light”.</small>
+    </footer>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
